@@ -1,0 +1,9 @@
+Build index /home/sharedfiles/shared/lab12/Chr8_short.fasta
+ bowtie2  -x b2_index -U /home/sharedfiles/shared/lab12/reads.fq -S human_mapping.sam --un unmapped.fastq
+
+
+megahit -1 pe_1.fq -2 pe_2.fq -o out  # 1 paired-end library
+
+megahit --12 interleaved.fq -o out # one paired & interleaved paired-end library
+
+megahit -r unmapped.fastq -o megahit_out -t 8
